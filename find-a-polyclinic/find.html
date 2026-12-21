@@ -105,6 +105,8 @@
 </style>
 <style>
   :root{--govbb-color-focus:#0a6c73}
+  /* Example label: timetables not yet confirmed by the Ministry. */
+  .pc-example{display:inline-block;margin-left:.5em;padding:0 .4em;border:1px solid #8a4600;border-radius:3px;background:#fff4e5;color:#5c2f00;font-size:var(--govbb-font-size-body-sm,.875rem);font-weight:700;line-height:1.5;vertical-align:middle;text-transform:none}
   /* Live design-system gap: link focus is only a yellow background (1.56:1 on white, 1.22:1 on grey).
      A dark bar underneath makes it visible (WCAG 1.4.11), as GOV.UK does. */
   .govbb-link:focus-visible{box-shadow:0 -2px var(--govbb-color-brand-accent),0 4px #0b0c0c}
@@ -181,7 +183,7 @@
     <div class="mb-l flex flex-col gap-m">
       <div class="flex flex-col gap-xs">
         <h1 class="govbb-text-h1 wrap-anywhere">Search for polyclinics</h1>
-        <div class="border-blue-10 border-b-4 pb-4 text-grey-70"><p class="govbb-text-body-sm">Last updated on November 12th, 2026</p></div>
+        <div class="border-blue-10 border-b-4 pb-4 text-grey-70"><p class="govbb-text-body-sm">Last updated on December 18th, 2026</p></div>
       </div>
             <p class="govbb-text-body">Find polyclinics and outpatient clinics across Barbados.</p>
       <section aria-label="Polyclinic finder">
@@ -1478,7 +1480,9 @@ var PC = (function(){
   /* "Today:" on each card, from the clinic's week timetable (Barbados time). */
   /* Not shown where the hours are unknown: the day would rest on hours nobody gave us (round 12). */
   function paintToday(c){var h=JSON.parse(c.dataset.hours),el=c.querySelector('.pc-todayline');if(!h){el.innerHTML='';return;}
-    var cd=PC.clinicDay(h);el.innerHTML=PC.todayLine(cd,PC.dayItems(c._week,cd.off),esc,c.dataset.kind==='polyclinic',PC.clinicOpen(h));}
+    var cd=PC.clinicDay(h);el.innerHTML=PC.todayLine(cd,PC.dayItems(c._week,cd.off),esc,c.dataset.kind==='polyclinic',PC.clinicOpen(h));
+    /* Timetables are not yet confirmed by the Ministry: label the day line as an example. */
+    if(el.innerHTML.trim())el.insertAdjacentHTML('afterbegin','<span class="pc-example" style="margin:0 .25em 0 0">Example</span> ');}
   /* On a public holiday a closed site's Call button would ring an empty building: hide it (24-hour sites keep theirs). */
   function paintAll(){var hol=PC.holidayOn(0);cards.forEach(function(c){var h=JSON.parse(c.dataset.hours);PC.paint(c.querySelector('.pc-status'),h,JSON.parse(c.dataset.pharm||'null'));paintToday(c);
     var cb=c.querySelector('.pc-callbtn');if(cb)cb.style.display=hol&&!(h&&h.allDay)?'none':'';});}
