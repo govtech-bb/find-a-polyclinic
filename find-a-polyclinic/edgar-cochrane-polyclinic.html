@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root{--govbb-color-focus:#0a6c73}
+  /* Example label: timetables not yet confirmed by the Ministry. */
+  .pc-example{display:inline-block;margin-left:.5em;padding:0 .4em;border:1px solid #8a4600;border-radius:3px;background:#fff4e5;color:#5c2f00;font-size:var(--govbb-font-size-body-sm,.875rem);font-weight:700;line-height:1.5;vertical-align:middle;text-transform:none}
   /* Live design-system gap: link focus is only a yellow background (1.56:1 on white, 1.22:1 on grey).
      A dark bar underneath makes it visible (WCAG 1.4.11), as GOV.UK does. */
   .govbb-link:focus-visible{box-shadow:0 -2px var(--govbb-color-brand-accent),0 4px #0b0c0c}
@@ -86,7 +88,7 @@
     <div class="mb-l flex max-w-2xl flex-col gap-m">
       <div class="flex flex-col gap-xs">
         <h1 class="govbb-text-h1 wrap-anywhere">Edgar Cochrane Polyclinic</h1>
-        <div class="border-blue-10 border-b-4 pb-4 text-grey-70"><p class="govbb-text-body-sm">Last updated on November 12th, 2026</p></div>
+        <div class="border-blue-10 border-b-4 pb-4 text-grey-70"><p class="govbb-text-body-sm">Last updated on December 18th, 2026</p></div>
         <div class="min-h-5"><p class="pc-status govbb-text-body-sm govbb-text-bold" data-hours="{&quot;days&quot;: [1, 2, 3, 4, 5], &quot;open&quot;: &quot;08:30&quot;, &quot;close&quot;: &quot;16:30&quot;}" data-pharm="{&quot;1&quot;: [&quot;08:30&quot;, &quot;16:30&quot;], &quot;2&quot;: [&quot;08:30&quot;, &quot;16:30&quot;], &quot;3&quot;: [&quot;08:30&quot;, &quot;16:30&quot;], &quot;4&quot;: [&quot;08:30&quot;, &quot;16:30&quot;], &quot;5&quot;: [&quot;08:30&quot;, &quot;16:30&quot;]}"></p></div>
                 <p class="govbb-text-body-sm pc-todayline" id="pc-today" data-poly="1" data-week="{&quot;1&quot;:[{&quot;n&quot;:&quot;Child health and vaccinations&quot;,&quot;s&quot;:&quot;Child health and immunization&quot;,&quot;ex&quot;:0}],&quot;2&quot;:[{&quot;n&quot;:&quot;Pregnancy and new baby care (antenatal and postnatal)&quot;,&quot;s&quot;:&quot;Antenatal and postnatal care&quot;,&quot;ex&quot;:0,&quot;nth&quot;:[1,3]},{&quot;n&quot;:&quot;Wound dressings&quot;,&quot;s&quot;:&quot;Dressings clinic&quot;,&quot;ex&quot;:0}],&quot;3&quot;:[{&quot;n&quot;:&quot;Child health and vaccinations&quot;,&quot;s&quot;:&quot;Child health and immunization&quot;,&quot;ex&quot;:0},{&quot;n&quot;:&quot;School health checks&quot;,&quot;s&quot;:&quot;School health&quot;,&quot;ex&quot;:0}],&quot;4&quot;:[{&quot;n&quot;:&quot;School health checks&quot;,&quot;s&quot;:&quot;School health&quot;,&quot;ex&quot;:0}],&quot;5&quot;:[{&quot;n&quot;:&quot;Mental health&quot;,&quot;s&quot;:&quot;Mental health&quot;,&quot;ex&quot;:0}]}"></p>
         <p class="govbb-text-body-sm" id="pc-call">Hours and days can change. Call before you go.</p>
@@ -117,7 +119,8 @@
       </section>
 
       <section aria-labelledby="week-h" class="pc-section">
-        <h2 class="govbb-text-h2" id="week-h">Weekly timetable</h2>
+        <h2 class="govbb-text-h2" id="week-h">Weekly timetable <span class="pc-example">Example</span></h2>
+        <p class="govbb-text-body pc-example-note">This timetable is an example. We are checking these days with the Ministry of Health and Wellness. Call the clinic before you go.</p>
         <div class="govbb-table-container" role="region" aria-label="Weekly timetable (scroll sideways to see more)" tabindex="0">
         <table class="govbb-table" id="pc-week" aria-labelledby="week-h">
                     <thead><tr><th class="govbb-table__header" scope="col">Day</th><th class="govbb-table__header" scope="col">What is on</th></tr></thead>
@@ -128,7 +131,7 @@
 
       <section aria-labelledby="services-h" class="pc-section">
         <h2 class="govbb-text-h2" id="services-h">Services</h2>
-        <p class="govbb-text-body">This polyclinic offers:</p><ul class="govbb-list govbb-list--bullet pc-cols"><li>Seeing a doctor (general practice)</li><li>Family planning and contraception</li><li>Dental health</li><li>Foot care (podiatry)</li><li>Diet and nutrition advice</li><li>Counselling</li><li>Physiotherapy and speech therapy</li><li>Nurses who visit your home (district nursing)</li><li>Advice on staying healthy</li><li>Medical records</li><li>Diabetes care</li><li>Blood pressure care</li><li>Asthma care</li><li>Breastfeeding support</li><li>Men’s health</li><li>Teen health</li></ul><p class="govbb-text-body">Some services run only on certain days. They are in the timetable above.</p>
+        <p class="govbb-text-body"><strong>This list of services is not confirmed yet.</strong> We are checking it with the Ministry of Health and Wellness. Call the clinic before you go.</p><p class="govbb-text-body">This polyclinic offers:</p><ul class="govbb-list govbb-list--bullet pc-cols"><li>Seeing a doctor (general practice)</li><li>Family planning and contraception</li><li>Dental health</li><li>Foot care (podiatry)</li><li>Diet and nutrition advice</li><li>Counselling</li><li>Physiotherapy and speech therapy</li><li>Nurses who visit your home (district nursing)</li><li>Advice on staying healthy</li><li>Medical records</li><li>Diabetes care</li><li>Blood pressure care</li><li>Asthma care</li><li>Breastfeeding support</li><li>Men’s health</li><li>Teen health</li></ul><p class="govbb-text-body">Some services run only on certain days. They are in the timetable above.</p>
       </section>
 
       <section aria-labelledby="pharmacy-h" class="pc-section">
